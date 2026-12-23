@@ -158,7 +158,6 @@ $('.reel').forEach(r => {
 const strip = document.querySelector('.reel-strip');
 if (strip) document.querySelectorAll('.reel-nav button').forEach((b, i) =>
     b.onclick = () => strip.scrollBy({ left: (i ? 1 : -1) * strip.clientWidth * .8, behavior: 'smooth' }));
-
 // residency and festival cards: endless auto scroll, pauses while touched or hovered
 document.querySelectorAll('.fcs').forEach((row, n) => {
     const cards = [...row.children];
