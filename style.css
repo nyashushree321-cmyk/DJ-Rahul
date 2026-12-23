@@ -2318,3 +2318,17 @@ section.showcase p { color: #d3cfde }
 /* keep captions clear of the overlapping photos */
 .s1 span, .s2 span { text-align: left }
 .s3 span { font-size: 3.3cqw; text-align: center }
+
+/* Home: tighter spacing and wider rows for residencies and festivals */
+section#res, section#fest { max-width: none; margin: 0; padding: 40px 0 0 }
+section#fest { padding: 16px 0 10px }
+#res > h2, #res > p, #fest > h2 { padding: 0 16px }
+#res .fcs, #fest .fcs { margin: 10px 0 0 }
+#res .fcs.roll, #fest .fcs.roll { padding: 12px 0 18px; -webkit-mask: linear-gradient(90deg, #0000, #000 2% 98%, #0000); mask: linear-gradient(90deg, #0000, #000 2% 98%, #0000) }
+.stagebg #gallery.g3 { padding-top: 40px; text-align: center }
+@media(max-width:800px) {
+    section#res { padding-top: 32px }
+    section#fest { padding: 12px 0 4px }
+    #res .fcs.roll, #fest .fcs.roll { -webkit-mask: none; mask: none }
+    .stagebg #gallery.g3 { padding-top: 32px }
+}
