@@ -2021,3 +2021,301 @@ nav > div {
     .highlights, .testimonials { padding: 45px 7%; }
     .hls { grid-template-columns: 1fr; max-width: 340px; }
 }
+
+/* Gallery videos */
+.videos {
+    max-width: 1100px;
+    margin: 60px auto 0
+}
+
+.vgrid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 18px
+}
+
+.vgrid video {
+    display: block;
+    width: calc((100% - 54px) / 4);
+    aspect-ratio: 9/16;
+    object-fit: cover;
+    background: #000;
+    border: 2px solid #a855f7;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px #7b2cbf33
+}
+
+.vgrid.wide video {
+    width: calc((100% - 36px) / 3);
+    aspect-ratio: 16/9
+}
+
+.vgrid video:fullscreen {
+    object-fit: contain;
+    border: 0;
+    border-radius: 0
+}
+
+@media(max-width:800px) {
+    .vgrid {
+        gap: 10px
+    }
+
+    .vgrid video {
+        width: calc((100% - 10px) / 2)
+    }
+
+    .vgrid.wide video {
+        width: 100%
+    }
+}
+
+/* Home page video reel */
+.reel-strip {
+    display: flex;
+    gap: 26px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 36px 6px;
+    scrollbar-width: none
+}
+
+.reel {
+    position: relative;
+    flex: 0 0 270px;
+    aspect-ratio: 9/16;
+    scroll-snap-align: center;
+    padding: 3px;
+    border-radius: 30px;
+    background: linear-gradient(160deg, #4ee6ff, #a855f7, #ff4ecd, #4ee6ff) 0 0/100% 300%;
+    box-shadow: 0 0 28px #a855f766;
+    animation: reelglow 5s ease-in-out infinite alternate;
+    transition: translate .3s, box-shadow .3s
+}
+
+.reel:nth-child(even) {
+    translate: 0 20px
+}
+
+.reel:hover,
+.reel.playing {
+    translate: 0 -8px;
+    box-shadow: 0 0 50px #4ee6ffaa
+}
+
+.reel:before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 27px;
+    background: linear-gradient(#0a0418cc, #0a0418cc), var(--poster) center/cover, #000
+}
+
+.reel video {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 27px
+}
+
+.reel.wide video {
+    object-fit: contain
+}
+
+.reel video:fullscreen {
+    object-fit: contain;
+    border-radius: 0
+}
+
+.reel-nav {
+    display: flex;
+    justify-content: center;
+    gap: 16px
+}
+
+.reel-nav button {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1px solid #4ee6ff;
+    background: #1a0b38;
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer
+}
+
+@keyframes reelglow {
+    to {
+        background-position: 0 100%
+    }
+}
+
+@media(max-width:800px) {
+    .reel-strip {
+        gap: 16px
+    }
+
+    .reel {
+        flex-basis: 74%
+    }
+}
+
+/* Biography: small side space, left aligned text */
+section.split {
+    max-width: none;
+    padding: 40px 5%;
+    gap: 28px;
+    text-align: left
+}
+
+section.split p {
+    text-align: left;
+    line-height: 1.75;
+    margin-bottom: 18px
+}
+
+@media(max-width:800px) {
+    section.split {
+        padding: 28px 20px
+    }
+}
+
+/* Hero: glass frames, ribbons and vinyl */
+.slider { height: 100vh; min-height: 640px; background: linear-gradient(#ffffff0a 1px, #0000 1px) 0 0/90px 90px, linear-gradient(90deg, #ffffff0a 1px, #0000 1px) 0 0/90px 90px, radial-gradient(circle at 72% 50%, #3a1d6e, #15131d 55%) }
+.slider .slide { grid-template-columns: 1.15fr .85fr; align-content: center; padding: 100px 9% 80px; z-index: 1; transform: perspective(1400px) rotateY(16deg) scale(1.08) }
+.slider .slide.on { transform: none }
+.slider .txt { text-align: left }
+.slider .txt h2 { font-size: clamp(34px, 4.8vw, 74px); line-height: 1.15; color: #fff; text-shadow: none }
+.slider h2 em { display: block; font-style: normal; background: linear-gradient(90deg, #7c4ddb, #d06bea); -webkit-background-clip: text; background-clip: text; color: transparent }
+.slider .txt p { color: #c9c4d8; max-width: 420px }
+.slider .btn { border: 1px solid #c58cff88; background: linear-gradient(90deg, #6d35d6, #c058da); box-shadow: 0 0 28px #a855f788 }
+
+.slider .art { position: relative; z-index: 2; justify-self: center; width: min(360px, 80%); height: min(62vh, 500px); transform-style: preserve-3d; animation: sway 7s ease-in-out infinite alternate }
+.slider .art .pic { width: 100%; height: 100%; border-radius: 26px; border: 10px solid #cbb8ff38; outline: 2px solid #d9a8ff; overflow: hidden; box-shadow: 0 30px 60px #000a, 0 0 45px #a855f7aa; rotate: 4deg }
+.slider .art .pic img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 30%; animation: none }
+.slider .art:before { content: ""; position: absolute; inset: 0; border-radius: 26px; border: 1px solid #fff5; background: #ffffff0d; rotate: -5deg; transform: translateZ(-60px) }
+
+.art .lp, .deco i { position: absolute; border-radius: 50%; background: radial-gradient(circle, #15131d 0 3%, #a855f7 4% 22%, #0000 23%), conic-gradient(#0000, #fff3, #0000 25%, #0000 50%, #fff3, #0000 75%), repeating-radial-gradient(circle, #0c0b11 0 3px, #2b2838 4px 5px); animation: turn 5s linear infinite }
+.art .lp { width: 76px; height: 76px; box-shadow: 0 12px 24px #000a }
+.art .d1 { top: 8%; left: -20% }
+.art .d2 { bottom: -6%; right: -14%; width: 108px; height: 108px }
+
+.art .eqring { position: absolute; width: 150%; left: -25%; bottom: 8%; overflow: visible; fill: none; stroke: #d3a6ff; stroke-width: 3; filter: drop-shadow(0 0 7px #a855f7); transform: translateZ(50px); animation: ringbeat .7s ease-in-out infinite alternate; pointer-events: none }
+.art .eqring ellipse { stroke-width: 2; stroke-dasharray: 90 40; animation: dash 6s linear infinite }
+
+.art .deckx { position: absolute; width: 170px; height: 118px; bottom: -4%; right: -22%; border-radius: 14px; background: linear-gradient(145deg, #57506e, #201d2c); box-shadow: 0 10px 0 #14121c, 0 24px 34px #000b; transform: translateZ(60px) rotateX(48deg) rotateZ(-14deg) }
+.deckx i { position: absolute; left: 14px; top: 9px; width: 100px; height: 100px; border-radius: 50%; background: radial-gradient(circle, #fff 0 4%, #a855f7 5% 24%, #0000 25%), conic-gradient(#0000, #fff4, #0000 25%, #0000 50%, #fff4, #0000 75%), repeating-radial-gradient(circle, #0c0b11 0 3px, #353146 4px 5px); animation: turn 3s linear infinite }
+.deckx b { position: absolute; right: 24px; top: 14px; width: 6px; height: 74px; border-radius: 4px; background: #ddd; transform-origin: top; animation: arm 3s ease-in-out infinite alternate }
+.art .bars ~ .deckx { right: auto; left: -30% }
+
+.art .bars { position: absolute; bottom: -5%; display: flex; align-items: flex-end; gap: 6px; height: 150px; transform: translateZ(70px) }
+.art .b1 { left: -34%; bottom: 24% }
+.art .b2 { right: -28% }
+.bars s { width: 15px; height: 100%; transform-origin: bottom; background: linear-gradient(#e9b8ffdd, #7c3aed66); border-top: 6px solid #f4dcff; box-shadow: inset -5px 0 #0003, 0 0 16px #a855f7; animation: eq .9s ease-in-out infinite alternate }
+.bars s:nth-child(2n) { height: 70%; animation-duration: .6s; animation-delay: -.3s }
+.bars s:nth-child(3n) { height: 85%; animation-duration: 1.2s }
+
+.art .note { position: absolute; font-size: 34px; color: #e3ccff; text-shadow: 0 0 14px #a855f7; animation: bob 3s ease-in-out infinite alternate }
+.art .n1 { top: -6%; right: -18% }
+.art .n2 { top: 56%; right: -26%; animation-delay: -1s }
+.art .n3 { top: 36%; left: -18%; animation-delay: -2s }
+
+.deco { position: absolute; inset: 0; overflow: hidden; pointer-events: none }
+.deco i { width: 340px; height: 340px; opacity: .65; animation-duration: 14s }
+.deco .v1 { top: -110px; left: -110px }
+.deco .v2 { right: -120px; bottom: -150px }
+.deco svg { width: 100%; height: 100%; fill: none }
+.deco path { stroke: #b16cff; stroke-width: 3; filter: drop-shadow(0 0 9px #a855f7); stroke-dasharray: 420 110; animation: dash 9s linear infinite }
+.deco .r2 { stroke: #e7d6ff; stroke-width: 1.5; animation-duration: 13s }
+.deco .r3 { stroke: #7c3aed; stroke-width: 9; opacity: .5; animation-duration: 7s }
+.deco .r4 { stroke: #fff6; stroke-width: 1 }
+
+.slider .dots { bottom: 24px }
+.slider .dots button { width: 42px; height: 5px; border: 0; border-radius: 4px; background: #fff5 }
+.slider .dots button.on { background: #c06bea; box-shadow: 0 0 12px #c06bea }
+
+/* Biography photo: show the whole picture */
+.fc.auto { width: min(500px, 100%); height: auto; aspect-ratio: 3/2; margin: 0 auto }
+.fc.auto img { object-fit: contain; background: #12082a }
+.split figure img { transform-origin: 50% 20% }
+
+@keyframes sway { from { transform: perspective(1000px) rotateY(-15deg) rotateX(5deg) translateY(8px) } to { transform: perspective(1000px) rotateY(11deg) rotateX(-3deg) translateY(-10px) } }
+@keyframes dash { to { stroke-dashoffset: -1060 } }
+@keyframes ringbeat { to { scale: 1.04 1.1 } }
+@keyframes bob { to { translate: 0 -18px; rotate: 12deg } }
+
+@media(max-width:800px) {
+    .slider { height: 100vh; min-height: 800px }
+    .slider .slide { grid-template-columns: 1fr; justify-items: center; padding: 112px 7% 60px; gap: 46px }
+    .slider .art { order: -1; width: 210px; height: 280px }
+    .slider .art .pic { width: 100%; height: 100%; border-radius: 22px; border-width: 7px }
+    .slider .txt { text-align: center }
+    .slider .txt p { margin-inline: auto }
+    .art .lp { width: 52px; height: 52px }
+    .art .d2 { width: 70px; height: 70px }
+    .art .deckx { scale: .65; right: -38% }
+    .art .bars ~ .deckx { left: -40% }
+    .art .bars { scale: .6 }
+    .deco i { width: 200px; height: 200px }
+}
+
+/* DJ Rahul photo behind each slide */
+.slider .slide .bg { opacity: .48; background-position: 50% 22%; background-size: cover; animation: zoom 10s ease-in-out infinite alternate }
+.slider .slide .bg:after { background: linear-gradient(90deg, #15131df2 10%, #2a155499 55%, #15131d55), linear-gradient(#15131d99, #0000 25% 70%, #15131d) }
+
+/* Auto-scrolling card rows */
+.fcs.roll { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding: 14px 0 26px; gap: 0; -webkit-mask: linear-gradient(90deg, #0000, #000 5% 95%, #0000); mask: linear-gradient(90deg, #0000, #000 5% 95%, #0000) }
+.fcs.roll::-webkit-scrollbar { display: none }
+.fcs.roll .fc { flex: 0 0 250px; margin-right: 24px }
+@media(max-width:800px) { .fcs.roll .fc { flex-basis: 220px; height: 280px; margin-right: 16px } }
+
+/* Biography rotating cards: six larger photos */
+.ringx.six { width: 230px; height: 310px }
+.ringx.six figure { transform: rotateY(calc(var(--n)*60deg)) translateZ(280px) }
+.caro:has(.six) { height: 400px }
+@media(max-width:700px) { .caro:has(.six) { zoom: .68 } }
+
+/* Celebrity and party gallery showcase */
+section.showcase { max-width: none; display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; padding: 60px 5%; text-align: left; background: linear-gradient(#ffffff09 1px, #0000 1px) 0 0/100px 100px, linear-gradient(90deg, #ffffff09 1px, #0000 1px) 0 0/100px 100px, #100e17 }
+.snaps { position: relative; width: min(660px, 100%); aspect-ratio: 1; margin: auto; container-type: inline-size }
+.snaps:before { content: ""; position: absolute; inset: 8%; border-radius: 50%; background: repeating-radial-gradient(circle, #0000 0 9px, #a855f733 10px 11px); animation: turn 30s linear infinite }
+.snaps:after { content: ""; position: absolute; left: -10%; right: -5%; top: 46%; height: 16%; border-radius: 50%; border-top: 4px solid #b16cff; box-shadow: 0 -8px 26px #a855f7; rotate: -24deg }
+.snap { position: absolute; z-index: 2; padding: 2.2cqw 2.2cqw 1cqw; border-radius: 8px; background: #2b2835; border: 1px solid #ffffff3d; box-shadow: 0 24px 40px #000b; rotate: var(--r); animation: snapfloat 4s ease-in-out var(--d) infinite alternate; transition: opacity .8s var(--t), transform .8s var(--t), scale .3s, rotate .3s }
+.snap img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover }
+.snap span { display: block; text-align: right; font: 600 4cqw/1.6 Caveat, cursive; color: #eee8ff; white-space: nowrap }
+.snap:before { content: ""; position: absolute; top: -2cqw; left: 34%; width: 30%; height: 5cqw; background: #ffffff45; rotate: -4deg }
+.snap:hover { scale: 1.1; rotate: 0deg; z-index: 6 }
+.s1 { left: 2%; top: 3%; width: 35%; --r: -9deg; --d: 0s; --t: 0s }
+.s2 { left: 25%; top: 21%; width: 45%; --r: -3deg; --d: -1s; --t: .15s; z-index: 3 }
+.s3 { right: 0; top: 30%; width: 32%; --r: 8deg; --d: -2s; --t: .3s }
+.s4 { left: 48%; top: 61%; width: 34%; --r: 7deg; --d: -3s; --t: .45s; z-index: 4 }
+.film { position: absolute; z-index: 1; display: flex; gap: 1cqw; padding: 2.4cqw 1cqw; width: 66%; background: #24212d; border-block: 1.4cqw dashed #6d6680; box-shadow: 0 10px 24px #000a }
+.film img { width: 0; flex: 1; aspect-ratio: 4/3; object-fit: cover }
+.f1 { right: -4%; top: 11%; rotate: -14deg }
+.f2 { left: -4%; top: 68%; rotate: -16deg }
+.nt { position: absolute; z-index: 5; font-size: 6cqw; color: #e3ccff; text-shadow: 0 0 14px #a855f7; animation: bob 3s ease-in-out infinite alternate }
+.nt.n1 { top: 0; left: 62% }
+.nt.n2 { bottom: 2%; left: 3%; animation-delay: -1.5s }
+.snaps.wait .snap { opacity: 0; transform: translateY(70px) scale(.7) }
+.story small { display: flex; align-items: center; gap: 14px; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: #b77cf2 }
+.story small:after { content: ""; width: 80px; height: 1px; background: #a855f7 }
+.story h2 { margin: 18px 0; color: #fff; font-size: clamp(30px, 4vw, 62px) }
+.story h2 em { display: block; font-style: normal; color: #c98cf5 }
+section.showcase p { color: #d3cfde }
+.story .btn { margin-top: 6px; border: 0; background: linear-gradient(90deg, #6d35d6, #c058da); box-shadow: 0 0 28px #a855f788 }
+.story ul { display: flex; flex-wrap: wrap; gap: 6px 34px; margin: 26px 0 18px; padding-left: 16px; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: #a9a4b8 }
+.story li::marker { color: #b16cff }
+.story summary { cursor: pointer; color: #c98cf5; margin-bottom: 14px }
+@keyframes snapfloat { from { translate: 0 5px } to { translate: 0 -9px } }
+@media(max-width:800px) {
+    section.showcase { grid-template-columns: 1fr; padding: 40px 20px; gap: 36px }
+    .snap span { font-size: 4.6cqw }
+}
+
+/* keep captions clear of the overlapping photos */
+.s1 span, .s2 span { text-align: left }
+.s3 span { font-size: 3.3cqw; text-align: center }

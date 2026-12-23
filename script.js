@@ -144,3 +144,63 @@ if (tms.length) {
         if (!box.matches(':hover')) turn(1);
     }, 4000);
 }
+
+// gallery videos: only one plays at a time
+const vids = $('.vgrid video, .reel video');
+vids.forEach(v => v.onplay = () => vids.forEach(o => o !== v && o.pause()));
+
+// home page video reel
+$('.reel').forEach(r => {
+    const v = r.querySelector('video');
+    v.addEventListener('play', () => r.classList.add('playing'));
+    v.addEventListener('pause', () => r.classList.remove('playing'));
+});
+const strip = document.querySelector('.reel-strip');
+if (strip) document.querySelectorAll('.reel-nav button').forEach((b, i) =>
+    b.onclick = () => strip.scrollBy({ left: (i ? 1 : -1) * strip.clientWidth * .8, behavior: 'smooth' }));
+
+// residency and festival cards: endless auto scroll, pauses while touched or hovered
+document.querySelectorAll('.fcs').forEach((row, n) => {
+    const cards = [...row.children];
+    if (!cards.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    row.classList.add('roll');
+    const copy = () => cards.forEach(c => {
+        const d = c.cloneNode(true);
+        d.setAttribute('aria-hidden', 'true');
+        d.tabIndex = -1;
+        row.appendChild(d);
+    });
+    copy();
+    const loop = () => row.children[cards.length].offsetLeft - row.children[0].offsetLeft;
+    while (row.scrollWidth < loop() + row.clientWidth * 2) copy();
+    const dir = n % 2 ? -1 : 1;
+    let pos = dir < 0 ? loop() : 0, held = false, last = 0;
+    row.scrollLeft = pos;
+    row.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') held = true; });
+    row.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') held = false; });
+    row.addEventListener('touchstart', () => held = true, { passive: true });
+    row.addEventListener('touchend', () => setTimeout(() => held = false, 1500));
+    row.addEventListener('touchcancel', () => held = false);
+    const step = t => {
+        const dt = Math.min(t - last, 50);
+        last = t;
+        if (held) pos = row.scrollLeft;
+        else {
+            pos = (pos + dir * dt * .05 + loop()) % loop();
+            row.scrollLeft = pos;
+        }
+        requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+});
+
+// photo collage: cards flip in when scrolled into view
+document.querySelectorAll('.snaps').forEach(m => {
+    m.classList.add('wait');
+    new IntersectionObserver((list, watch) => {
+        if (list[0].isIntersecting) {
+            m.classList.remove('wait');
+            watch.disconnect();
+        }
+    }, { threshold: .15 }).observe(m);
+});

@@ -1,0 +1,68 @@
+.slider.hx{overflow:hidden;background:linear-gradient(#12063acc,#2a0b6e88 60%,#0a0322),url(images/events/4.jpg) center/cover}
+.slider.hx .slide{grid-template-columns:.75fr 1.25fr;align-items:center;gap:20px;padding:90px 7% 90px;transform:none}
+.slider.hx .txt{position:relative;z-index:4;text-align:center}
+.slider.hx .slide.on .txt{animation:in .9s both}
+.slider.hx .txt h2{font:italic 800 clamp(30px,3.5vw,66px)/1.1 Montserrat,sans-serif;margin:0;color:#fff;text-shadow:0 5px 0 #4c1d95,0 0 24px #a855f7}
+.slider.hx .txt h2 em{display:block;font:400 1.55em/1.2 "Kaushan Script",cursive;background:linear-gradient(90deg,#67e8f9,#e879f9 60%,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 12px #c026d3);padding:0 .15em}
+.hx .name{display:block;font:400 clamp(28px,3vw,52px) "Kaushan Script",cursive;color:#fff;text-shadow:0 0 14px #e879f9;rotate:-5deg}
+.slider.hx .txt p{color:#fff;margin:14px auto 22px}
+.hx .hxart{width:100%;justify-self:stretch;position:relative;z-index:2;height:min(64vh,580px);min-width:0;display:flex;justify-content:center;align-items:center}
+.hx .ph2{display:block;padding:0;border:0;overflow:hidden;background:#140d2e;cursor:pointer}
+.hx .ph2 img{display:block;width:100%;height:100%;object-fit:cover}
+/* neon rings and podium */
+.hx .nring{position:absolute;width:100%;height:30%;bottom:14%;border-radius:50%;border:4px solid #e879f9;border-left-color:#60a5fa;border-top-color:#a855f755;box-shadow:0 0 22px #a855f7,inset 0 0 22px #7c3aed;rotate:-9deg;pointer-events:none;z-index:5;clip-path:inset(48% -10% -10% -10%);animation:glow 1s ease-in-out infinite alternate}
+.hx .nring.b{rotate:8deg;bottom:19%;width:88%;border-color:#60a5fa;animation-delay:-.5s}
+.hx .podium{position:absolute;bottom:0;width:70%;height:52px;border-radius:50%;background:linear-gradient(#2e1c6b,#0d0724);border-top:3px solid #f0abfc;box-shadow:0 12px 0 #140a38,0 14px 0 3px #60a5fa,0 0 50px #a855f7;z-index:-1}
+/* slide 1: photo wearing giant headphones */
+.hx .phones{position:relative;width:min(46vh,400px);aspect-ratio:1;animation:hover 3.5s ease-in-out infinite alternate}
+.hx .face{width:100%;height:100%;border-radius:50%;border:4px solid #f0abfc;box-shadow:0 0 60px #a855f7}
+.hx .face img{object-position:62% 40%;transform:scale(1.08)}
+.hx .hxband{position:absolute;inset:-9%;border-radius:50%;border:24px solid #b9a7e8;border-color:#d8ccff #8b73c9 #0000 #8b73c9;box-shadow:inset 0 8px 0 #241452;pointer-events:none}
+.hx .cup{position:absolute;top:38%;width:19%;height:42%;border-radius:45%;background:linear-gradient(120deg,#e9ddff,#5b3fa8 40%,#160c38);border:8px solid #1b1040;box-shadow:0 0 28px #a855f7;animation:beat .47s ease-in-out infinite alternate}
+.hx .cup.l{left:-13%}.hx .cup.r{right:-13%}
+.hx .hxnote{position:absolute;top:6%;right:8%;font-size:48px;color:#f0abfc;text-shadow:0 0 18px #c026d3;animation:hover 2s ease-in-out infinite alternate}
+.hx .hxnote.hxnote2{top:30%;left:6%;right:auto;animation-delay:-1s}
+/* slide 2: DJ Rahul in front, stars on both sides */
+.hx .fan{gap:2%;perspective:1400px}
+.hx .fan .side{flex:0 1 18%;aspect-ratio:2/3;border:3px solid #c4b5fd;border-radius:8px;box-shadow:0 0 26px #7c3aed;rotate:-6deg;transform:rotateY(18deg)}
+.hx .fan .mid~.side{rotate:6deg;transform:rotateY(-18deg)}
+.hx .fan .mid{flex:0 0 32%;height:88%;background:#c026d3;padding:0;clip-path:polygon(0 0,100% 0,80% 100%,20% 100%);z-index:3;filter:drop-shadow(0 0 18px #e879f9)}
+.hx .fan .mid img{object-position:64% 30%;clip-path:polygon(1.5% 1%,98.5% 1%,79% 99%,21% 99%)}
+.hx .slide.on .fan .side{animation:pop .9s calc(var(--i)*.15s) backwards,hover 3s calc(1s + var(--i)*.3s) ease-in-out infinite alternate}
+/* slide 3: rotating curved screen */
+.hx .drum3{--w:min(12vw,190px);position:relative;width:var(--w);aspect-ratio:3/4;perspective:1800px;margin-bottom:6%}
+.hx .spin{position:absolute;inset:0;transform-style:preserve-3d;animation:spin 36s linear infinite}
+.hx .drum3:hover .spin{animation-play-state:paused}
+.hx .spin .ph2{position:absolute;inset:0;border:3px solid #93c5fd;box-shadow:0 0 22px #7c3aed;backface-visibility:hidden;transform:rotateY(calc(var(--n)*30deg)) translateZ(calc(var(--w)*1.9))}
+.hx .decks{position:absolute;left:100px;bottom:-10px;display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:linear-gradient(#2a1d55,#0c0720);border-top:2px solid #a855f7;transform:perspective(500px) rotateX(38deg);pointer-events:none}
+.hx .decks i{width:120px;height:120px;border-radius:50%;border:4px solid #60a5fa;background:conic-gradient(#0000,#fff5,#0000 25% 50%,#fff5,#0000 75%),repeating-radial-gradient(circle,#0b0915 0 3px,#302a48 4px 5px);animation:turn 2s linear infinite}
+.hx .decks u{width:90px;height:100px;background:repeating-linear-gradient(90deg,#0000 0 14px,#e879f9 15px 18px,#0000 19px 30px)}
+/* atmosphere */
+.hx .fx{position:absolute;inset:0;pointer-events:none}
+.hx .beam{position:absolute;top:-20px;width:140px;height:85%;transform-origin:top;background:linear-gradient(#c4b5fdcc,#7c3aed00);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);mix-blend-mode:screen;animation:swing 4s ease-in-out infinite alternate}
+.hx .beam:nth-child(1){left:0}.hx .beam:nth-child(2){left:18%;animation-delay:-2s}.hx .beam:nth-child(3){left:36%;animation-delay:-1s}.hx .beam:nth-child(4){left:54%;animation-delay:-3s}.hx .beam:nth-child(5){left:72%;animation-delay:-.5s}.hx .beam:nth-child(6){left:90%;animation-delay:-2.5s}
+.hx .smoke{position:absolute;left:-20%;right:-20%;bottom:0;height:45%;background:radial-gradient(ellipse at 20% 80%,#c026d388,#0000 45%),radial-gradient(ellipse at 75% 90%,#2563eb88,#0000 45%);animation:drift 7s ease-in-out infinite alternate}
+.hx .crowd{position:absolute;left:0;bottom:-8px;width:100%;height:170px;object-fit:cover;object-position:bottom;animation:jump .47s ease-in-out infinite alternate}
+.hx .dots,.hx .arr{z-index:12}
+.slider.hx .dots button{width:12px;height:12px;border:0;border-radius:12px;background:#fff7;transition:width .4s}
+.slider.hx .dots button.on{width:44px;background:#e879f9}
+@keyframes in{from{opacity:0;transform:translateX(-60px)}}
+@keyframes pop{from{opacity:0;translate:0 80px}}
+@keyframes hover{to{translate:0 -12px}}
+@keyframes glow{to{filter:brightness(1.6)}}
+@keyframes beat{to{scale:1.06}}
+@keyframes spin{to{transform:rotateY(-360deg)}}
+@keyframes swing{from{rotate:24deg}to{rotate:-24deg}}
+@keyframes drift{to{transform:translateX(12%)}}
+@keyframes jump{to{translate:0 -6px}}
+@media(max-width:800px){
+.slider.hx .slide{grid-template-columns:1fr;align-content:center;padding:96px 6% 80px;gap:26px}
+.slider.hx .txt h2{font-size:30px}
+.hx .hxart{height:330px}
+.hx .phones{width:230px}
+.hx .fan .side{flex-basis:19%}
+.hx .drum3{--w:96px}
+.hx .decks{display:none}
+}
+@media(prefers-reduced-motion:reduce){.hx *{animation:none!important}}
+@media(max-width:800px){.hx .fan .mid{flex:0 0 76%;margin:0 12%}}
