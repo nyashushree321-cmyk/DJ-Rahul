@@ -144,3 +144,17 @@ if (tms.length) {
         if (!box.matches(':hover')) turn(1);
     }, 4000);
 }
+
+// gallery videos: only one plays at a time
+const vids = $('.vgrid video, .reel video');
+vids.forEach(v => v.onplay = () => vids.forEach(o => o !== v && o.pause()));
+
+// home page video reel
+$('.reel').forEach(r => {
+    const v = r.querySelector('video');
+    v.addEventListener('play', () => r.classList.add('playing'));
+    v.addEventListener('pause', () => r.classList.remove('playing'));
+});
+const strip = document.querySelector('.reel-strip');
+if (strip) document.querySelectorAll('.reel-nav button').forEach((b, i) =>
+    b.onclick = () => strip.scrollBy({ left: (i ? 1 : -1) * strip.clientWidth * .8, behavior: 'smooth' }));
