@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Jura:wght@300..700&display=swap');
 * {
     margin: 0;
     padding: 0;
@@ -2332,3 +2333,10 @@ section#fest { padding: 16px 0 10px }
     #res .fcs.roll, #fest .fcs.roll { -webkit-mask: none; mask: none }
     .stagebg #gallery.g3 { padding-top: 32px }
 }
+
+/* One font matching the DJ Rahul logo */
+*, *::before, *::after {
+    font-family: 'Jura', sans-serif !important;
+    font-style: normal !important;
+}
+body { font-weight: 500; }
